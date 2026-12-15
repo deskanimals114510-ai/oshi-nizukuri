@@ -33,6 +33,8 @@ a:hover { color: var(--oshi-ink); }
 .skip-link:focus { top: 8px; color: #fff; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
+.layout > * { min-width: 0; } /* 入力欄の既定の幅で、狭い画面が横にはみ出さないように */
+
 /* ヘッダー */
 .site-header { border-bottom: 1px solid var(--line); background: var(--card); }
 .site-header .wrap { display: flex; align-items: center; min-height: 56px; }
@@ -163,14 +165,35 @@ h1 {
 .item input:checked { background: var(--oshi-ink); border-color: var(--oshi-ink); }
 .item input:checked::after { opacity: 1; }
 .item-body { min-width: 0; flex: 1; }
-.item-name { font-weight: 700; cursor: pointer; }
+.item-name { font-weight: 700; cursor: pointer; margin-right: 8px; }
 .item-name::after { content: ""; position: absolute; inset: 0; }
 .item a { position: relative; z-index: 1; }
 .item input:checked + .item-body .item-name { text-decoration: line-through; text-decoration-color: var(--oshi-ink); text-decoration-thickness: 2px; color: var(--sub); }
 .cheap {
-  display: inline-block; margin-left: 8px; font-size: .8rem; color: var(--sub);
+  display: inline-block; font-size: .8rem; color: var(--sub);
   border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; vertical-align: 2px;
 }
+.must {
+  display: inline-block; margin-right: 8px; font-size: .8rem; font-weight: 700; color: var(--oshi-ink);
+  border: 1.5px solid var(--oshi-ink); border-radius: 4px; padding: 0 6px; vertical-align: 2px;
+}
+@media (max-width: 899px) { html:has(.mini-count) { scroll-padding-top: 64px; } } /* スマホの追従表示に隠れないように */
+.no-js .cat-own, .no-js .own-hint { display: none; }
+.own-add .warn { color: var(--oshi-ink); font-weight: 700; }
+.own-add { padding: 12px 0; }
+.own-add label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+.own-row { display: flex; gap: 8px; max-width: 480px; }
+.own-row input {
+  flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--card);
+  border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 10px 12px;
+}
+.own-row button, .own-del {
+  font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); background: var(--card);
+  border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 10px 16px; cursor: pointer; white-space: nowrap;
+}
+.own-row button:hover, .own-del:hover { border-color: var(--ink); }
+.own-del { position: relative; z-index: 1; flex: none; align-self: flex-start; font-size: .8rem; font-weight: 400; padding: 6px 12px; }
+#own-items .item-name { overflow-wrap: anywhere; }
 .note { margin: 2px 0 0; font-size: .9rem; color: var(--sub); }
 .products { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .products a {
@@ -220,7 +243,7 @@ h1 {
 .table-wrap caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
 .table-cap { font-weight: 700; margin: 12px 0 -6px; }
 .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-.table-wrap thead th { background: var(--paper); }
+.table-wrap thead th { background: var(--paper); min-width: 5em; }
 .table-wrap tbody th { font-weight: 700; background: var(--card); }
 .callout { background: var(--card); border-left: 6px solid var(--oshi); padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; }
 .products-article { flex-direction: column; gap: 10px; margin: 12px 0 16px; }
@@ -254,12 +277,14 @@ h1 {
   .tag { clip-path: none; border: 0; padding: 0; }
   .tag::before { display: none; }
   /* 紙は未チェックの持ち物リストとして出す。条件は選んだものだけを1行に */
-  .stamp, .bar, .count, .cond-color, .noscript, .reading, .item .note.more { display: none !important; }
+  .stamp, .bar, .count, .cond-color, .noscript, .reading, .item .note.more, .own-add, .own-del, .cat-count, .legend-sub, .cta, .cat-own:not(:has(.item)) { display: none !important; }
   .tag-progress { border: 0; margin: 0; padding: 0; }
   .conds { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   .cond legend { margin: 0 6px 0 0; float: left; }
   .chip:not(:has(input:checked)) { display: none; }
   .chip input:checked + span { background: none; color: var(--ink); border-color: var(--ink); padding: 0 8px; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table { break-inside: avoid; }
   .item { break-inside: avoid; padding: 6px 0; }
   .item input, .item input:checked { background: #fff; border-color: var(--ink); }
   .item input::after { opacity: 0 !important; }

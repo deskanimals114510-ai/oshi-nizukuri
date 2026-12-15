@@ -16,6 +16,14 @@
   const colors = window.OSHI_COLORS || {};
   const CONDS = ['days', 'scene', 'move', 'season'];
   const sentCombos = new Set();
+  const OWN_MAX = 30;
+  const OWN_LEN = 40;
+  let own = []; // 自分で足した持ち物 [{name, done}]
+  const ownList = document.getElementById('own-items');
+  const ownInput = document.getElementById('own-name');
+  const ownCat = document.getElementById('own');
+  const ownHelp = document.getElementById('own-help');
+  const ownHelpText = ownHelp.textContent;
   let wasDone = false;
 
   function radios(name) {
@@ -45,7 +53,8 @@
     const state = {
       cond: Object.fromEntries(CONDS.map((name) => [name, current(name)])),
       color: current('color'),
-      checked: boxes.filter((b) => b.checked).map((b) => b.dataset.id)
+      checked: boxes.filter((b) => b.checked).map((b) => b.dataset.id),
+      own: own
     };
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 保存できない環境では今の画面だけで動かす */ }
   }
@@ -57,6 +66,77 @@
     select('color', state.color);
     const checked = new Set(Array.isArray(state.checked) ? state.checked : []);
     boxes.forEach((b) => { b.checked = checked.has(b.dataset.id); });
+    own = (Array.isArray(state.own) ? state.own : [])
+      .filter((o) => o && typeof o.name === 'string' && o.name.trim())
+      .slice(0, OWN_MAX)
+      .map((o) => ({ name: o.name.trim().slice(0, OWN_LEN), done: o.done === true }));
+    renderOwn();
+  }
+
+  // 入力された文字はtextContentだけで入れる(HTMLとして解釈させない)
+  function renderOwn() {
+    ownList.replaceChildren(...own.map((o, i) => {
+      const li = document.createElement('li');
+      li.className = 'item';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.id = `own-${i}`;
+      box.checked = o.done;
+      box.addEventListener('change', () => { o.done = box.checked; });
+      const body = document.createElement('div');
+      body.className = 'item-body';
+      const label = document.createElement('label');
+      label.htmlFor = box.id;
+      label.className = 'item-name';
+      label.textContent = o.name;
+      body.append(label);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'own-del';
+      del.textContent = '消す';
+      del.setAttribute('aria-label', `${o.name}を消す`);
+      del.addEventListener('click', () => {
+        own.splice(i, 1);
+        clearNotice();
+        renderOwn();
+        update();
+        save();
+        say(`${o.name}を消しました${wasDone ? '。ぜんぶ詰めました' : ''}`);
+        const next = ownList.querySelectorAll('.own-del')[Math.min(i, own.length - 1)];
+        (next || ownInput).focus();
+      });
+      li.append(box, body, del);
+      return li;
+    }));
+  }
+
+  function ownNotice(text) {
+    ownHelp.textContent = text;
+    ownHelp.classList.add('warn');
+    ownHelp.scrollIntoView({ block: 'nearest' });
+    say(text);
+  }
+
+  function clearNotice() {
+    ownHelp.textContent = ownHelpText;
+    ownHelp.classList.remove('warn');
+  }
+
+  function addOwn() {
+    const name = ownInput.value.trim().slice(0, OWN_LEN);
+    if (!name) { ownInput.focus(); ownNotice('足す物の名前を入れてください'); return; }
+    if (own.length >= OWN_MAX) {
+      ownNotice(`足せるのは${OWN_MAX}個までです。要らない物を消してから足してください`);
+      return;
+    }
+    own.push({ name: name, done: false });
+    ownInput.value = '';
+    clearNotice();
+    renderOwn();
+    update();
+    save();
+    say(`${name}を足しました`);
+    ownInput.focus();
   }
 
   function matches(li, name, value) {
@@ -87,11 +167,14 @@
     document.querySelectorAll('.cat').forEach((cat) => {
       const shown = Array.from(cat.querySelectorAll('.item:not([hidden])'));
       const done = shown.filter((li) => li.querySelector('input').checked).length;
-      cat.hidden = shown.length === 0;
-      cat.querySelector('.cat-count').textContent = `${done} / ${shown.length}`;
-      cat.querySelector('.cat-count-sr').textContent = `(${shown.length}個中${done}個チェック済み)`;
+      const empty = shown.length === 0;
+      cat.hidden = empty && cat !== ownCat;
+      cat.querySelector('.cat-count').textContent = empty ? '' : `${done} / ${shown.length}`;
+      cat.querySelector('.cat-count-sr').textContent = empty ? '' : `(${shown.length}個中${done}個チェック済み)`;
     });
-    const visible = boxes.filter((b) => !b.closest('.item').hidden);
+    // 「出発前に確認する事」は荷物ではないので、「詰めた」の数に入れない
+    const visible = boxes.filter((b) => !b.closest('.item').hidden && !b.closest('.cat-check'))
+      .concat(Array.from(ownList.querySelectorAll('input')));
     const done = visible.filter((b) => b.checked).length;
     const total = visible.length;
     const isDone = total > 0 && done === total;
@@ -134,6 +217,11 @@
   applyColor();
   update({ initial: true });
 
+  // 別のタブで変えた分を取り込む(古いタブの保存で、足した物やチェックを消さないため)
+  function resync() { restore(); applyColor(); update({ initial: true }); }
+  window.addEventListener('storage', (e) => { if (e.key === KEY) resync(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) resync(); });
+
   form.addEventListener('change', (e) => {
     if (e.target.name === 'color') {
       applyColor();
@@ -144,6 +232,12 @@
   });
   document.getElementById('list').addEventListener('change', (e) => {
     if (e.target.matches('.item input')) { update(); save(); }
+  });
+
+  document.getElementById('own-add').addEventListener('click', addOwn);
+  ownInput.addEventListener('keydown', (e) => {
+    // 日本語の変換を確定するEnterでは足さない(Safariはcompositionendの後に来るのでkeyCodeも見る)
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); addOwn(); }
   });
 
   // 確認ダイアログ(confirm)はアプリ内ブラウザで出ないことがあるため、2回押しで確定する
@@ -168,6 +262,8 @@
     clearTimeout(armTimer);
     disarm();
     boxes.forEach((b) => { b.checked = false; });
+    own.forEach((o) => { o.done = false; });
+    renderOwn();
     update();
     save();
     say('チェックを全部外しました');
