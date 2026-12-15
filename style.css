@@ -214,6 +214,7 @@ h1 {
 .table-wrap { overflow-x: auto; margin: 12px 0 16px; }
 .table-wrap table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .92rem; }
 .table-wrap.wide table { min-width: 520px; }
+.table-wrap.wide th:first-child { position: sticky; left: 0; max-width: 8.5em; }
 .scroll-hint { display: none; font-size: .8rem; color: var(--sub); margin: -8px 0 16px; }
 @media (max-width: 560px) { .scroll-hint { display: block; } }
 .table-wrap caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
