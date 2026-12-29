@@ -16,6 +16,12 @@
   const colors = window.OSHI_COLORS || {};
   const CONDS = ['days', 'scene', 'move', 'season'];
   const sentCombos = new Set();
+  // 上の追従バーから戻った時は、畳んだ条件の欄も開く
+  document.querySelector('#mini a').addEventListener('click', () => {
+    const cd = document.getElementById('cd');
+    cd.open = true;
+    setTimeout(() => cd.querySelector('summary').focus({ preventScroll: true })); // ページ内リンクの移動が済んでから
+  });
   const OWN_MAX = 30;
   const OWN_LEN = 40;
   let own = []; // 自分で足した持ち物 [{name, done}]
@@ -161,6 +167,10 @@
   function update(opts) {
     const o = opts || {};
     const cond = Object.fromEntries(CONDS.map((name) => [name, current(name)]));
+    form.querySelectorAll('[data-sum]').forEach((b) => { // 畳んだ条件の要約
+      const r = radios(b.dataset.sum).find((x) => x.checked);
+      if (r) b.textContent = r.nextElementSibling.textContent;
+    });
     items.forEach((li) => {
       li.hidden = !CONDS.every((name) => matches(li, name, cond[name]));
     });
