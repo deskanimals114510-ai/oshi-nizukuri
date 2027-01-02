@@ -1,0 +1,75 @@
+/* 図の版の記事(data/articles_short.json)だけで読む。style.css の後に読む */
+.short h2 { font-size: 1.3rem; line-height: 1.4; margin: 38px 0 10px; word-break: auto-phrase; }
+.short h3 { font-size: 1rem; margin: 20px 0 8px; }
+.short .pr-note { font-size: .85rem; margin-bottom: 0; }
+.short .pr-note + h2 { margin-top: 20px; }
+.short .pr-note + p { margin-top: 14px; }
+.short .small, .short small { font-size: .85rem; color: var(--sub); line-height: 1.6; }
+.short img { background: var(--puck); border-radius: 50%; padding: 5px; object-fit: contain; flex: none; }
+@media (max-width: 699px) { /* スマホは答えを上げるため、半券の絵を出さない */
+  .band:has(+ .short) .ticket { --cut: 200%; }
+  .band:has(+ .short) .ticket-stub { display: none; }
+}
+
+.pic { width: 100%; border-collapse: collapse; border: 2px solid var(--ink); margin-bottom: 10px; }
+.pic th, .pic td { border-bottom: 1px solid var(--line); padding: 10px 6px; text-align: center; }
+.pic thead th { background: var(--tint); font-size: .85rem; padding: 6px; }
+.pic tbody th { text-align: left; font-size: .92rem; line-height: 1.45; padding-left: 10px; word-break: auto-phrase; }
+.pic tbody th > div { display: flex; align-items: center; gap: 10px; }
+.pic td { width: 22%; }
+.pic:not(:has(thead th:nth-child(3))) td { width: 32%; }
+.pic small { display: block; }
+.short .pic th small { font-weight: 400; font-size: .75rem; line-height: 1.4; }
+.pic tbody th { overflow-wrap: anywhere; }
+.pi { position: relative; flex: none; line-height: 0; }
+.pi i { white-space: nowrap; position: absolute; right: -4px; bottom: -2px; background: var(--ink); color: #fff; font: 700 .65rem/1.5 sans-serif; padding: 0 4px; }
+.ok { display: block; color: var(--oshi-ink); font-size: .85rem; line-height: 1.3; }
+.ng { color: var(--ink); white-space: nowrap; }
+.ok i { display: block; font-style: normal; font-size: 1.9rem; font-weight: 900; line-height: 1; }
+.ask { white-space: nowrap; display: inline-block; background: var(--ink); color: #fff; padding: 4px 10px; font-size: .88rem; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.pair figure { margin: 0; border: 2px solid var(--oshi-ink); padding: 12px 10px; }
+.pair .bad { border: 2px dashed var(--line-strong); }
+.pair figure > div { display: flex; justify-content: center; align-items: center; gap: 4px; margin-bottom: 8px; font-weight: 900; }
+.pair figcaption { font-size: .85rem; line-height: 1.55; }
+.pair figcaption b { display: block; font-size: .95rem; }
+
+.fold { border: 1.5px solid var(--line-strong); margin: 0 0 8px; font-size: .92rem; scroll-margin-top: 16px; }
+.fold summary, .fold > div { padding: 0 12px; }
+.fold summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; }
+.short .fold summary > * { margin: 6px 0; padding: 0; background: none; font-size: .95rem; font-weight: 700; line-height: 1.5; }
+.fold summary::after { content: "+"; content: "+" / ""; font-weight: 900; font-size: 1.2rem; }
+.fold[open] summary::after { content: "−"; content: "−" / ""; }
+.fold ul { padding-left: 1.3em; }
+
+.flow .q { background: var(--ink); color: #fff; font-weight: 700; text-align: center; padding: 12px; margin: 0; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); gap: 10px; margin: 0 0 10px; }
+.ways > div { position: relative; border: 2px solid var(--ink); margin-top: 26px; padding: 18px 10px 10px; text-align: center; }
+.ways > div::before { content: ""; position: absolute; left: 50%; top: -28px; height: 28px; border-left: 2px solid var(--ink); }
+.tagl { white-space: nowrap; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--oshi-ink); color: #fff; padding: 0 14px; font-size: .88rem; }
+.ways p { margin: 0; }
+.ways small { display: block; margin-top: 4px; word-break: auto-phrase; }
+
+.short .nums { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nums li { background: var(--tint); padding: 10px; font-size: .85rem; line-height: 1.5; }
+.nums b { display: block; font-size: 1.15rem; font-weight: 900; color: var(--oshi-ink); word-break: auto-phrase; }
+.nums small { display: block; }
+
+.short .buy, .short .nexts ul { list-style: none; padding: 0; }
+.buy li { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 12px 0; }
+.buy b, .buy small { display: block; }
+.buy a { display: inline-block; background: var(--oshi-ink); color: #fff; font-weight: 700; padding: 12px; margin: 4px 0; line-height: 1.4; font-size: .92rem; text-decoration: none; }
+.buy a:hover { color: #fff; background: var(--ink); }
+.buy a::after { content: " Amazon ›"; content: " Amazon ›" / ""; font-size: .8rem; white-space: nowrap; }
+.nexts li { border-bottom: 1px solid var(--line); }
+.nexts a { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-weight: 700; }
+
+@media (max-width: 360px) { .short img { width: 40px; height: 40px; } .pic th, .pic td { padding: 8px 4px; } .ask { padding: 4px; font-size: .82rem; } .ok { font-size: .78rem; } .cta a { padding: 12px 14px; } }
+@media print {
+  .buy, .nexts, .cta { display: none; }
+  .short h2, .short h3 { break-after: avoid; }
+  .pic tr, .ways, .pair, .nums li { break-inside: avoid; }
+  .fold::details-content { content-visibility: visible; height: auto; }
+  .flow .q, .tagl, .ask { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+}

@@ -321,7 +321,7 @@ html:has(.mini-count) { scroll-padding-top: 64px; } /* 追従表示に隠れな�
   .table-wrap { overflow: visible; }
   .table-wrap table { break-inside: avoid; }
   .item { break-inside: avoid; padding: 6px 0; }
-  .cat-head { padding: 4px 0; border-bottom: 2px solid var(--ink); }
+  .cat-head { padding: 4px 0; border-bottom: 2px solid var(--ink); break-after: avoid; break-inside: avoid; } /* 見出しだけがページの下に残らないように */
   .item input, .item input:checked { background: #fff; border-color: var(--ink); }
   .item input::after { opacity: 0 !important; }
   .item input:checked + .item-body .item-name { text-decoration: none; color: var(--ink); }
