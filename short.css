@@ -1,7 +1,6 @@
 /* 図の版の記事(data/articles_short.json)だけで読む。style.css の後に読む */
 .short h2 { font-size: 1.3rem; line-height: 1.4; margin: 38px 0 10px; word-break: auto-phrase; }
 .short h3 { font-size: 1rem; margin: 20px 0 8px; }
-.short .pr-note { font-size: .85rem; margin-bottom: 0; }
 .short .pr-note + h2 { margin-top: 20px; }
 .short .pr-note + p { margin-top: 14px; }
 .short .small, .short small { font-size: .85rem; color: var(--sub); line-height: 1.6; }
@@ -73,3 +72,57 @@
   .fold::details-content { content-visibility: visible; height: auto; }
   .flow .q, .tagl, .ask { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
 }
+
+/* 2026-12-30 読みやすさの直し: 小さい字は15px・図の字は14px以上、見出しは上を広く */
+.short .pr-note { font-size: .9375rem; margin-bottom: 0; }
+.short { line-height: 1.8; }
+.short .small, .short small, .short .note, .short .sources, .short .fold { font-size: .9375rem; line-height: 1.7; }
+.short .pic th small { font-size: .875rem; }
+.short .pic thead th, .short .ok, .short .ask, .short .nums li, .short .pair figcaption, .short .tagl { font-size: .9rem; }
+.short .pi i { font-size: .875rem; }
+.short .fold > div { padding-bottom: 10px; font-size: 1rem; }
+.short h2 { margin: 44px 0 12px; }
+.short h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+.short .callout { border-left: 6px solid var(--oshi-ink); }
+.short .table-wrap table { font-size: .9375rem; }
+.short .nexts a { min-height: 56px; }
+.short .sources li { margin: 0 0 8px; }
+
+/* 図 */
+.fig { margin: 14px 0 12px; border: 2px solid var(--ink); background: #fff; }
+.fig svg { display: block; width: 100%; max-width: 460px; margin: 0 auto; height: auto; }
+.fig figcaption { font-size: .9rem; line-height: 1.6; color: var(--sub); padding: 8px 12px; border-top: 1px solid var(--line); }
+.fig svg text { font-family: var(--font-body); font-weight: 700; font-size: 17px; }
+.seats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(5em, 100%), 1fr)); border-top: 2px solid var(--ink); }
+.short .seats { margin: 0; padding: 0; }
+.seats li { padding: 8px 4px 10px; text-align: center; font-size: .9rem; line-height: 1.45; word-break: auto-phrase; text-wrap: balance; }
+.seats li + li { border-left: 1px solid var(--line-strong); }
+.seats b { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1.3; color: var(--oshi-ink); }
+
+.views { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(4.1em, 100%), 1fr)); }
+.short .views { margin: 0; padding: 14px 4px 10px; }
+.views li { text-align: center; font-size: .9rem; line-height: 1.45; word-break: auto-phrase; text-wrap: balance; }
+.views b { display: block; font-size: 1.1rem; font-weight: 900; }
+.hito { display: flex; align-items: flex-end; justify-content: center; height: 142px; margin-bottom: 8px; border-bottom: 3px solid var(--ink); }
+.short .hito img { height: calc(11px * var(--x)); width: auto; background: none; border-radius: 0; padding: 0; }
+.go { margin: 4px 0 14px; }
+.go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.go a::after { content: "↓"; content: "↓" / ""; margin-left: 6px; }
+.short .buy .x { display: inline-block; background: var(--puck); padding: 2px 12px; margin-right: 8px; border-radius: 999px; font-weight: 900; }
+.short .buy a { display: block; font-size: 1rem; min-height: 48px; margin: 8px 0; }
+.short .buy a::after { font-size: .9rem; }
+.short .buy small { font-size: .9375rem; }
+.short .buy li { padding: 16px 0; }
+.short .buy li > div { flex: 1; min-width: 0; }
+.short .cta { margin: 28px 0 0; }
+.short .seats li { overflow-wrap: anywhere; }
+@media (max-width: 360px) { .short .ok, .short .ask { font-size: .875rem; } }
+.short .table-wrap th, .short .table-wrap td { padding: 8px 6px; min-width: 3.5em; overflow-wrap: break-word; } /* 数字を途中で折らない */
+.short .buy a::after { content: " Amazonで見る ›"; content: " Amazonで見る ›" / ""; }
+.short .fold [id] { scroll-margin-top: 72px; }
+@media (max-width: 360px) { .short .pi i { display: none; } } /* 札が表の枠から出るので隠す。同じ事は隣の名前に書いてある */
+/* 幅・題まわりの字・フッター(図の版のページだけ) */
+.band:has(+ .short) .wrap, .prose.short { max-width: 704px; }
+.band:has(+ .short) :is(.breadcrumb, .updated), main:has(.short) + .site-footer { font-size: .875rem; }
+@media (min-width: 700px) { .prose.short { font-size: 1.0625rem; } } /* 1行 約39字 */
+@media print { .fig { break-inside: avoid; } }
